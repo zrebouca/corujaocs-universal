@@ -1,0 +1,9 @@
+# rascunhos e arquivos pessoais (não vão para o GitHub)
+rascunho_post_linkedin.md
+*.docx
+*.pdf
+*.xlsx
+.claude/
+node_modules/
+.DS_Store
+Thumbs.db

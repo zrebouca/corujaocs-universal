@@ -1,0 +1,65 @@
+{
+  "pack": "exemplo-cajuina",
+  "versao": "1.0.0",
+  "titulo": "Cajuína Calçados (loja fictícia)",
+  "descricao": "Exemplo de pacote de uma empresa: uma loja online de calçados inventada para mostrar como plugar políticas, prazos e regras próprias no CorujãoCS. Nomes, valores e políticas são fictícios.",
+  "autor": "CorujãoCS Universal (exemplo)",
+  "idiomas": ["pt"],
+  "categorias": [
+    { "id": "cj-trocas", "icone": "👟", "nome": "Cajuína · Trocas" },
+    { "id": "cj-clube", "icone": "🥤", "nome": "Cajuína · Clube de pontos" },
+    { "id": "cj-cupom", "icone": "🏷️", "nome": "Cajuína · Cupons" },
+    { "id": "cj-frete", "icone": "📦", "nome": "Cajuína · Frete e retirada" }
+  ],
+  "modelos": [
+    { "id": "cj-001", "categoria": "cj-trocas", "titulo": "Primeira troca grátis em 30 dias",
+      "texto": "[Nome], aqui na Cajuína a primeira troca é por nossa conta: você tem 30 dias corridos a partir do recebimento e não paga o frete. Já gerei o código de postagem [CÓDIGO DE POSTAGEM], válido até [DATA].",
+      "tags": ["troca", "tamanho", "numeração", "frete grátis", "não serviu"] },
+    { "id": "cj-002", "categoria": "cj-trocas", "titulo": "Tabela de numeração",
+      "texto": "Para acertar no próximo par, [Nome]: meça o pé do calcanhar até a ponta do dedo maior, em pé, no fim do dia. Com [MEDIDA] cm, o número indicado na nossa tabela é [NÚMERO]. Se ficar entre dois números, prefira o maior.",
+      "tags": ["numeração", "tamanho", "medida", "apertado", "folgado"] },
+    { "id": "cj-003", "categoria": "cj-trocas", "titulo": "Troca por outro modelo com diferença de preço",
+      "texto": "Dá sim! Se o novo modelo custar mais, você paga só a diferença de R$ [DIFERENÇA]. Se custar menos, a diferença de R$ [DIFERENÇA] volta como crédito no Clube Cajuína ou para a forma de pagamento original, você escolhe.",
+      "tags": ["troca", "outro modelo", "diferença"] },
+    { "id": "cj-004", "categoria": "cj-clube", "titulo": "Como funcionam os pontos do Clube",
+      "texto": "No Clube Cajuína, cada R$ 1 em compras vira 1 ponto, e 100 pontos valem R$ 5 de desconto. Seus pontos ficam disponíveis 7 dias após a entrega e valem por 12 meses. Hoje você tem [PONTOS] pontos.",
+      "tags": ["pontos", "clube", "fidelidade", "saldo"] },
+    { "id": "cj-005", "categoria": "cj-clube", "titulo": "Pontos não caíram",
+      "texto": "[Nome], os pontos do pedido [NÚMERO DO PEDIDO] entram 7 dias após a entrega, ou seja, em [DATA]. Se não aparecerem até lá, me chama com este protocolo: [PROTOCOLO].",
+      "tags": ["pontos", "não caiu", "não apareceu"] },
+    { "id": "cj-006", "categoria": "cj-cupom", "titulo": "Cupom de primeira compra não aplicou",
+      "texto": "O cupom de boas-vindas vale só para a primeira compra no CPF e para pedidos a partir de R$ [VALOR MÍNIMO]. Conferi aqui e o motivo foi: [MOTIVO]. Posso te ajudar a montar o carrinho para ele funcionar?",
+      "tags": ["cupom", "desconto", "não funciona", "inválido", "primeira compra"] },
+    { "id": "cj-007", "categoria": "cj-frete", "titulo": "Retirada na loja parceira",
+      "texto": "Seu pedido está disponível para retirada em [LOJA PARCEIRA] até [DATA]. Leve um documento com foto e o código [CÓDIGO DE RETIRADA]. Se outra pessoa for retirar, ela precisa do código e de um documento dela.",
+      "tags": ["retirada", "loja", "buscar"] }
+  ],
+  "frases": [
+    { "categoria": "cj-trocas", "gatilhos": ["ficou apertado", "ficou grande", "ficou pequeno", "numero errado", "trocar o numero"] },
+    { "categoria": "cj-clube", "gatilhos": ["meus pontos", "pontos do clube", "pontos nao cairam"] },
+    { "categoria": "cj-cupom", "gatilhos": ["cupom deu erro", "cupom recusado", "desconto nao entrou", "codigo promocional deu erro"] }
+  ],
+  "sinonimos": { "pt": { "tenis": "calcado", "sapato": "calcado", "sandalia": "calcado", "chinelo": "calcado", "numeracao": "tamanho", "pontuacao": "pontos" } },
+  "revisor": [
+    { "id": "cj-rv-frete", "tipo": "promessa", "nivel": "alto", "idiomas": ["pt"], "padrao": "\\bfrete gr[aá]tis\\s+(sempre|em todas|para sempre|em qualquer)", "rotulo": "Frete grátis ilimitado (Cajuína)", "descricao": "Na política fictícia da Cajuína, só a PRIMEIRA troca tem frete grátis.", "sugestao": "\"A primeira troca é por nossa conta. A partir da segunda, o frete é de R$ [VALOR].\"" },
+    { "id": "cj-rv-pontos", "tipo": "promessa", "nivel": "medio", "idiomas": ["pt"], "padrao": "\\bpontos\\s+(caem|entram|aparecem)\\s+(na hora|na mesma hora|imediatamente)", "rotulo": "Prazo errado dos pontos (Cajuína)", "descricao": "Os pontos do Clube entram 7 dias após a entrega.", "sugestao": "\"Os pontos entram em [DATA], 7 dias após a entrega.\"" }
+  ],
+  "prazos": [
+    { "id": "cj-pz-troca", "icone": "👟", "titulo": "Cajuína · Primeira troca grátis", "dias": 30, "tipo": "corridos",
+      "frase": "[Nome], a sua primeira troca com frete grátis vale por {0} a partir do recebimento, ou seja, até {1}.", "nota": "Política fictícia da loja de exemplo (mais generosa que os 7 dias do CDC)." },
+    { "id": "cj-pz-pontos", "icone": "🥤", "titulo": "Cajuína · Pontos do Clube", "dias": 7, "tipo": "corridos",
+      "frase": "[Nome], os pontos desse pedido entram em {0} após a entrega, ou seja, em {1}.", "nota": "Política fictícia." },
+    { "id": "cj-pz-estorno", "icone": "💳", "titulo": "Cajuína · Estorno no Pix", "dias": 2, "tipo": "uteis",
+      "frase": "[Nome], o estorno via Pix cai na mesma conta em até {0}, ou seja, até {1}.", "nota": "Prazo fictício definido pela loja de exemplo." }
+  ],
+  "arvores": [
+    { "id": "cj-arv-troca", "icone": "👟", "titulo": "Cajuína · Troca de numeração", "descricao": "Cliente quer trocar o número do calçado.",
+      "nos": {
+        "inicio": { "pergunta": "É a primeira troca deste pedido?", "opcoes": [ { "rotulo": "Sim", "proximo": "prazo" }, { "rotulo": "Não, já trocou antes", "proximo": "segunda" } ] },
+        "prazo": { "pergunta": "Faz até 30 dias que o cliente recebeu?", "opcoes": [ { "rotulo": "Sim", "proximo": "gratis" }, { "rotulo": "Não", "proximo": "fora" } ] },
+        "gratis": { "titulo": "Troca grátis", "passos": ["Confirme o novo número e a disponibilidade em estoque.", "Gere o código de postagem sem custo.", "Informe a validade do código (use a calculadora de prazos)."], "script": "[Nome], a primeira troca é por nossa conta. Já gerei o código de postagem [CÓDIGO] e o novo par sai assim que o seu chegar aqui." },
+        "segunda": { "titulo": "Segunda troca (com frete)", "passos": ["Informe o valor do frete antes de gerar a postagem.", "Se o cliente não aceitar, ofereça a devolução com reembolso, se ainda estiver no prazo."], "script": "[Nome], como essa é a segunda troca do pedido, o frete fica em R$ [VALOR]. Quer que eu siga?" },
+        "fora": { "titulo": "Fora do prazo da loja", "passos": ["Verifique se é defeito (aí vale o prazo do CDC, art. 26).", "Se não for defeito, explique a política com gentileza e ofereça o cupom de recompra, se houver."], "script": "[Nome], o prazo de troca por numeração era de 30 dias e já passou. Se for um defeito, me conta que o caminho é outro e eu resolvo com você." }
+      } }
+  ]
+}
